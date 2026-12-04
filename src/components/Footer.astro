@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-espiral.webp';
+import { SITE } from '../data/site';
+const { home = true } = Astro.props;
+---
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href={home ? '#inicio' : '/'} aria-label="Paula Viana, voltar ao início">
+      <Image src={logo} alt="" width={120} height={87} format="webp" loading="lazy" decoding="async" />
+      <span class="wordmark"><span class="p">Paula</span> <span class="v">Viana</span></span>
+    </a>
+    <div class="legal">
+      <span>Paula Viana · Nutricionista · {SITE.crn}</span>
+      <span>Os resultados variam de pessoa para pessoa. Este site tem caráter informativo e não substitui uma consulta.</span>
+      <span>© 2026 Paula Viana Nutricionista · <a href="/politica-de-privacidade/">Política de privacidade</a></span>
+    </div>
+  </div>
+</footer>

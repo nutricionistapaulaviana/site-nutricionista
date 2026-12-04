@@ -1,0 +1,30 @@
+---
+import { SITE, nav, wa } from '../data/site';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-espiral.webp';
+const { home = true } = Astro.props;
+const base = home ? '' : '/';
+---
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href={home ? '#inicio' : '/'} aria-label="Paula Viana Nutricionista, início">
+      <Image src={logo} alt="" width={120} height={87} format="webp" loading="eager" decoding="async" />
+      <span class="wordmark"><span class="p">Paula</span> <span class="v">Viana</span></span>
+    </a>
+    <nav class="nav" aria-label="Seções">
+      {nav.map(([href, label]) => <a href={`${base}${href}`}>{label}</a>)}
+    </nav>
+    <div class="top-actions">
+      <div class="social">
+        <a href={SITE.social.instagram} target="_blank" rel="me noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+        <a href={SITE.social.facebook} target="_blank" rel="me noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+        <a href={SITE.social.substack} target="_blank" rel="me noopener" aria-label="Substack"><svg aria-hidden="true"><use href="#i-substack"/></svg></a>
+        <a href={SITE.social.youtube} target="_blank" rel="me noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-yt"/></svg></a>
+        <a href={wa('Olá, Paula! Vim pelo site e quero agendar uma consulta.')} target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+      </div>
+      <a class="btn btn-sm" href={wa()} target="_blank" rel="noopener"><span>Agendar</span></a>
+    </div>
+  </div>
+</header>

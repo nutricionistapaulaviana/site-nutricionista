@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Icons from '../components/Icons.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { buildSchema } from '../lib/schema';
+import { SITE } from '../data/site';
+const title = 'Política de privacidade | Paula Viana Nutricionista';
+const description = 'Como este site trata dados pessoais, em conformidade com a LGPD.';
+---
+
+<Base title={title} description={description} path="/politica-de-privacidade/" noindex schema={buildSchema({ path: '/politica-de-privacidade/', title, description, crumbs: [{ name: 'Política de privacidade', path: '/politica-de-privacidade/' }] })}>
+  <Icons />
+  <Header home={false} />
+  <main id="conteudo">
+    <section class="section">
+      <div class="wrap">
+        <div class="prose">
+          <p class="eyebrow">Transparência</p>
+          <h1>Política de <em>privacidade</em></h1>
+          <p>Esta política explica como {SITE.nome} ({SITE.crn}) trata dados pessoais neste site, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+          <h2>Quais dados são tratados</h2>
+          <ul>
+            <li>Dados que você envia ao clicar nos botões de contato, como nome e mensagem, pelo WhatsApp.</li>
+            <li>Dados de navegação (páginas visitadas, tipo de dispositivo), somente se a medição de audiência estiver ativa.</li>
+          </ul>
+          <h2>Para que usamos</h2>
+          <p>Para responder ao seu contato, agendar consultas e melhorar o site. Não vendemos dados pessoais.</p>
+          <h2>Serviços de terceiros</h2>
+          <p>O contato é feito pelo WhatsApp, que tem política própria. Links para Instagram, Facebook, YouTube, Substack e Google Maps levam a sites de terceiros.</p>
+          <h2>Seus direitos</h2>
+          <p>Você pode pedir acesso, correção ou exclusão dos seus dados, e revogar consentimentos, a qualquer momento.</p>
+          <h2>Contato</h2>
+          <p>Escreva para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer home={false} />
+</Base>

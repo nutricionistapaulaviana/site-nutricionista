@@ -1,0 +1,18 @@
+---
+import { faq } from '../data/site';
+---
+
+<section class="section" id="duvidas" aria-labelledby="h-faq">
+  <div class="wrap faq">
+    <div class="sec-head">
+      <p class="eyebrow">Dúvidas frequentes</p>
+      <h2 id="h-faq">Ficou alguma <em>dúvida</em>?</h2>
+      <p class="lead">Se a sua pergunta não estiver aqui, é só me chamar no WhatsApp.</p>
+    </div>
+    <div>
+      {faq.map((f) => (
+        <details class="qa" id={f.id}><summary>{f.q}<svg class="plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>{f.a}</p></details>
+      ))}
+    </div>
+  </div>
+</section>

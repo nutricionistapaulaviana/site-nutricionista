@@ -1,0 +1,27 @@
+---
+import { programas, wa, servicePages } from '../data/site';
+const pub = new Map(servicePages.filter((p) => p.publicado).map((p) => [p.slug, p]));
+---
+
+<section class="section alt" id="programas" aria-labelledby="h-programas">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Programas de atuação</p>
+      <h2 id="h-programas">Três caminhos, o mesmo <em>cuidado</em>.</h2>
+      <p class="lead">Na primeira conversa a gente escolhe junto o formato que faz mais sentido para o seu momento.</p>
+    </div>
+    <div class="programs">
+      {programas.map((p) => (
+        <article class="program">
+          <span class="tag">{p.tag}</span>
+          <h3>{p.titulo}</h3>
+          <p class="sub">{p.sub}</p>
+          <p>{p.texto}</p>
+          <ul>{p.itens.map((i) => <li>{i}</li>)}</ul>
+          <a class="link-fine" href={wa(p.waText)} target="_blank" rel="noopener">{p.cta} <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          {pub.has(p.slug) && <a class="link-fine more" href={`/${p.slug}/`}>Saiba mais sobre o {p.titulo}</a>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

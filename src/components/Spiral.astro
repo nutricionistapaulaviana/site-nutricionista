@@ -1,0 +1,38 @@
+---
+// Espiral de Fibonacci gerada no build (antes era desenhada por JS no navegador).
+interface Props { variant: 'hero' | 'shell' | 'method' | 'final'; class?: string }
+const { variant } = Astro.props;
+const PHI = (1 + Math.sqrt(5)) / 2;
+const B = Math.log(PHI) / (Math.PI / 2);
+const pt = (th: number): [number, number] => { const r = Math.exp(B * th); return [r * Math.cos(th), r * Math.sin(th)]; };
+const cfg = {
+  hero: { t0: 0, t1: 5 * Math.PI, stroke: 'rgba(88,77,145,.32)', chamber: 'rgba(88,77,145,.12)', w: 1.2, cw: 0.7, step: Math.PI / 5 },
+  shell: { t0: 0, t1: 4.6 * Math.PI, stroke: 'rgba(88,77,145,.9)', chamber: 'rgba(88,77,145,.26)', w: 1.6, cw: 0.8, step: Math.PI / 5 },
+  method: { t0: 0, t1: 4.6 * Math.PI, stroke: 'rgba(254,201,95,.95)', chamber: 'rgba(238,234,246,.2)', w: 1.5, cw: 0.7, step: Math.PI / 5 },
+  final: { t0: 0, t1: 5 * Math.PI, stroke: 'rgba(254,201,95,.34)', chamber: 'rgba(238,234,246,.1)', w: 1.1, cw: 0.6, step: Math.PI / 6 },
+}[variant];
+const n = 280;
+let d = '', minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9, len = 0, prev: [number, number] | null = null;
+for (let i = 0; i <= n; i++) {
+  const p = pt(cfg.t0 + ((cfg.t1 - cfg.t0) * i) / n);
+  d += (i ? 'L' : 'M') + p[0].toFixed(2) + ' ' + p[1].toFixed(2);
+  if (prev) len += Math.hypot(p[0] - prev[0], p[1] - prev[1]);
+  prev = p;
+  minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]);
+  minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]);
+}
+let cd = '';
+for (let th = Math.max(cfg.t0 + 2 * Math.PI, cfg.t1 - 2.4 * Math.PI); th <= cfg.t1; th += cfg.step) {
+  const a = pt(th), b = pt(th - 2 * Math.PI);
+  cd += 'M' + a[0].toFixed(2) + ' ' + a[1].toFixed(2) + 'Q' + (((a[0] + b[0]) / 2) * 0.9).toFixed(2) + ' ' + (((a[1] + b[1]) / 2) * 0.9).toFixed(2) + ' ' + b[0].toFixed(2) + ' ' + b[1].toFixed(2);
+}
+const pad = (maxX - minX) * 0.05;
+const viewBox = `${(minX - pad).toFixed(1)} ${(minY - pad).toFixed(1)} ${(maxX - minX + 2 * pad).toFixed(1)} ${(maxY - minY + 2 * pad).toFixed(1)}`;
+---
+
+<svg class="spiral-deco" viewBox={viewBox} aria-hidden="true" focusable="false">
+  <g>
+    <path d={cd} fill="none" stroke={cfg.chamber} stroke-width={cfg.cw} vector-effect="non-scaling-stroke" />
+    <path d={d} fill="none" stroke={cfg.stroke} stroke-width={cfg.w} stroke-linecap="round" vector-effect="non-scaling-stroke" class="spiral-path" style={`--len:${len.toFixed(1)}`} />
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Icons from '../components/Icons.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Pains from '../components/Pains.astro';
+import Approach from '../components/Approach.astro';
+import Programs from '../components/Programs.astro';
+import Method from '../components/Method.astro';
+import Included from '../components/Included.astro';
+import Places from '../components/Places.astro';
+import Reviews from '../components/Reviews.astro';
+import About from '../components/About.astro';
+import Faq from '../components/Faq.astro';
+import Final from '../components/Final.astro';
+import Footer from '../components/Footer.astro';
+import WaFloat from '../components/WaFloat.astro';
+import { SEO_HOME, faq } from '../data/site';
+import { buildSchema } from '../lib/schema';
+
+const schema = buildSchema({
+  path: '/',
+  title: SEO_HOME.title,
+  description: SEO_HOME.description,
+  faqIds: faq.map((f) => f.id),
+});
+---
+
+<Base title={SEO_HOME.title} description={SEO_HOME.description} path="/" schema={schema}>
+  <Icons />
+  <Header />
+  <main id="conteudo">
+    <span id="inicio"></span>
+    <Hero />
+    <Pains />
+    <Approach />
+    <Programs />
+    <Method />
+    <Included />
+    <Places />
+    <Reviews />
+    <About />
+    <Faq />
+    <Final />
+  </main>
+  <Footer />
+  <WaFloat />
+</Base>

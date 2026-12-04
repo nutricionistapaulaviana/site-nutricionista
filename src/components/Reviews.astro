@@ -1,0 +1,50 @@
+---
+import { reviews, SITE } from '../data/site';
+---
+
+<section class="section alt" id="avaliacoes" aria-labelledby="h-rev">
+  <div class="wrap">
+    <div class="rev-head">
+      <div>
+        <p class="eyebrow">Quem já passou por aqui</p>
+        <h2 id="h-rev">As palavras de quem fez o <em>caminho</em>.</h2>
+        <div class="chips"><span class="lbl">Mais citados nas avaliações:</span><span class="chip">nutrição esportiva<b>22</b></span><span class="chip">profissional<b>19</b></span><span class="chip">objetivo<b>12</b></span><span class="chip">consciência<b>7</b></span><span class="chip">alimentação intuitiva<b>6</b></span></div>
+      </div>
+      <div class="score">
+        <svg class="g" aria-hidden="true"><use href="#i-g"/></svg>
+        <div>
+          <div style="display:flex;align-items:center;gap:14px"><span class="big">{SITE.google.nota}</span><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span></div>
+          <small>{SITE.google.total} avaliações no Google</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel" aria-roledescription="carrossel" aria-label="Depoimentos de pacientes">
+      <div class="track" id="track" tabindex="0">
+        {reviews.map((r, i) => (
+          <article class="review" aria-roledescription="slide" aria-label={`${i + 1} de ${reviews.length}`}>
+            <div class="who"><span class="avatar" aria-hidden="true">{r.n.charAt(0)}</span><div><div class="name">{r.n}</div><div class="meta">{r.m}</div></div></div>
+            <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
+            <blockquote>“{r.t}”</blockquote>
+            <div class="src">
+              {r.s === 'google'
+                ? <><svg aria-hidden="true"><use href="#i-g"/></svg>Avaliação no Google</>
+                : <><svg aria-hidden="true"><use href="#i-quote"/></svg>Depoimento de paciente</>}
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="car-ctrl">
+        <div class="dots" id="dots" role="group" aria-label="Escolher depoimento"></div>
+        <div class="arrows">
+          <button type="button" id="prev" aria-label="Depoimento anterior"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button type="button" id="next" aria-label="Próximo depoimento"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="rev-foot">
+      <span>Avaliações públicas no Google e depoimentos de pacientes. Cada pessoa é única e os resultados variam de pessoa para pessoa.</span>
+      <a class="link-fine" href={SITE.mapa} target="_blank" rel="noopener">Ver todas no Google <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
