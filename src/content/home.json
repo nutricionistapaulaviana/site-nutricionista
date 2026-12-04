@@ -1,7 +1,7 @@
 {
   "hero": {
     "eyebrow": "Nutricionista esportiva e comportamental",
-    "titulo": "Nutrição muito além das *calorias*.",
+    "titulo": "Nutrição muito além das *calorias*. dssssss",
     "lead": "Um plano feito para o seu treino e para a sua rotina, com o apoio necessário para que a comida seja mola propulsora para a realização dos seus sonhos. Para você emagrecer sem sofrimento, ter mais energia e viver com mais leveza.",
     "cta": "Agendar minha consulta",
     "micro": "Presencial no Largo do Machado (RJ) ou online para todo o Brasil",
@@ -162,23 +162,23 @@
     "chips": [
       {
         "rotulo": "nutrição esportiva",
-        "qtd": 22
+        "qtd": "22"
       },
       {
         "rotulo": "profissional",
-        "qtd": 19
+        "qtd": "19"
       },
       {
         "rotulo": "objetivo",
-        "qtd": 12
+        "qtd": "12"
       },
       {
         "rotulo": "consciência",
-        "qtd": 7
+        "qtd": "7"
       },
       {
         "rotulo": "alimentação intuitiva",
-        "qtd": 6
+        "qtd": "6"
       }
     ],
     "rodape": "Avaliações públicas no Google e depoimentos de pacientes. Cada pessoa é única e os resultados variam de pessoa para pessoa."
