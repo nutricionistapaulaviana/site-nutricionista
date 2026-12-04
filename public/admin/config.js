@@ -1,10 +1,13 @@
 /* Configuração do painel (Sveltia CMS). Cada "name" abaixo é o nome exato da chave nos arquivos de src/content. */
 window.CMS_CONFIG = function (origin) {
-  var DICA = 'Para destacar uma palavra em itálico, coloque asteriscos: *palavra*.';
+  var DICA = 'Para destacar uma palavra: selecione-a e clique no botão I (itálico). No site ela aparece em roxo e itálico.';
   var str = function (name, label, o) { return Object.assign({ name: name, label: label, widget: 'string' }, o || {}); };
   var txt = function (name, label, o) { return Object.assign({ name: name, label: label, widget: 'text' }, o || {}); };
   var img = function (name, label, o) { return Object.assign({ name: name, label: label, widget: 'image' }, o || {}); };
-  var tit = function (name, label) { return str(name, label || 'Título', { hint: DICA }); };
+  // Título com destaque: editor de texto com um único botão (itálico). O arquivo guarda *palavra*.
+  var tit = function (name, label) {
+    return { name: name, label: label || 'Título', widget: 'markdown', buttons: ['italic'], modes: ['rich_text'], editor_components: [], minimal: true, hint: DICA };
+  };
   var lista = function (name, label, fields, o) {
     return Object.assign({ name: name, label: label, widget: 'list', fields: fields }, o || {});
   };
@@ -84,7 +87,7 @@ window.CMS_CONFIG = function (origin) {
     { name: 'publicado', label: 'Publicada? (desligada: fora do menu, do Google e do mapa do site)', widget: 'boolean', default: false },
     str('menu', 'Nome no menu'), str('seoTitulo', 'Título para o Google (até 60 caracteres)'), txt('seoDescricao', 'Descrição para o Google (até 160 caracteres)'),
     str('eyebrow', 'Rótulo acima do título'), tit('titulo'), txt('lead', 'Texto de apoio'), str('mensagemWhatsapp', 'Mensagem pronta do WhatsApp'),
-    str('incluiTitulo', 'Título do bloco "O que inclui"', { hint: DICA }),
+    tit('incluiTitulo', 'Título do bloco "O que inclui"'),
     lista('inclui', 'Itens do bloco "O que inclui"', tt()),
     { name: 'perguntas', label: 'Perguntas frequentes exibidas', widget: 'list', field: { name: 'pergunta', label: 'Pergunta', widget: 'relation', collection: 'conteudo', file: 'faq', search_fields: ['perguntas.*.pergunta'], value_field: 'perguntas.*.pergunta', display_fields: ['perguntas.*.pergunta'] } },
     { name: 'depoimentos', label: 'Depoimentos exibidos', widget: 'list', field: { name: 'nome', label: 'Depoimento', widget: 'relation', collection: 'conteudo', file: 'depoimentos', search_fields: ['depoimentos.*.nome'], value_field: 'depoimentos.*.nome', display_fields: ['depoimentos.*.nome'] } },
