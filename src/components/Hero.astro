@@ -1,0 +1,58 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import heroPhoto from '../assets/paula-hero.webp';
+import consultorio from '../assets/consultorio.webp';
+import Spiral from './Spiral.astro';
+import { SITE, wa } from '../data/site';
+const bg = await getImage({ src: consultorio, format: 'webp', width: 1600, quality: 60 });
+---
+
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-bg" aria-hidden="true"><i style={`--bg-img:url(${bg.src})`}></i></div>
+  <div class="wrap">
+    <div class="hero-panel">
+      <p class="eyebrow">Nutricionista esportiva e comportamental</p>
+      <h1 id="h1">Nutrição muito além das <em>calorias</em>.</h1>
+      <p class="lead">Um plano feito para o seu treino e para a sua rotina, com o apoio necessário para que a comida seja mola propulsora para a realização dos seus sonhos. Para você emagrecer sem sofrimento, ter mais energia e viver com mais leveza.</p>
+      <div class="cta-row">
+        <a class="btn" href={wa()} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Agendar minha consulta</span></a>
+        <p class="micro">Presencial no Largo do Machado (RJ) ou online para todo o Brasil</p>
+      </div>
+    </div>
+    <div class="portrait">
+      <Spiral variant="hero" />
+      <div class="arch">
+        <Picture
+          src={heroPhoto}
+          alt="Paula Viana sorrindo, sentada no sofá do consultório"
+          widths={[380, 760]}
+          sizes="(max-width: 700px) 290px, 420px"
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          width={760}
+          height={950}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="glass-badge">
+        <svg class="g" aria-hidden="true"><use href="#i-g"/></svg>
+        <div>
+          <div style="display:flex;align-items:center;gap:10px"><strong>{SITE.google.nota}</strong><span class="stars" aria-hidden="true">★★★★★</span></div>
+          <small>{SITE.google.total} avaliações no Google</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <ul>
+      <li><b>Programas de acompanhamento</b></li>
+      <li><b>{SITE.google.nota} no Google</b><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span></li>
+      <li><b>Atendimento presencial e online</b></li>
+    </ul>
+  </div>
+</div>

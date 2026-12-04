@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Icons from '../components/Icons.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WaFloat from '../components/WaFloat.astro';
+import { servicePages, faq, reviews, wa, SITE } from '../data/site';
+import { buildSchema } from '../lib/schema';
+
+export function getStaticPaths() {
+  return servicePages.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const path = `/${p.slug}/`;
+const perguntas = faq.filter((f) => p.faq.includes(f.id));
+const deps = reviews.filter((r) => p.depoimentos.includes(r.n));
+const rel = servicePages.filter((x) => p.relacionadas.includes(x.slug));
+const schema = buildSchema({
+  path,
+  title: p.title,
+  description: p.description,
+  faqIds: p.faq,
+  crumbs: [{ name: p.menu, path }],
+});
+---
+
+<Base title={p.title} description={p.description} path={path} schema={schema} noindex={!p.publicado}>
+  <Icons />
+  <Header home={false} />
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Início</a> / {p.menu}</p>
+        <p class="eyebrow">{p.eyebrow}</p>
+        <h1 set:html={p.h1} />
+        <p class="lead">{p.lead}</p>
+        <div class="cta-row">
+          <a class="btn" href={wa(p.waText)} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Falar com a Paula</span></a>
+          <p class="micro">Presencial no Largo do Machado (RJ) ou online para todo o Brasil</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head"><h2 set:html={p.incluiTitulo} /></div>
+        <div class="inc-grid">
+          {p.inclui.map(([t, d]) => <div class="inc"><b>{t}</b><p>{d}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <div class="sec-head"><p class="eyebrow">Quem já passou por aqui</p><h2>Depoimentos</h2></div>
+        <div class="programs">
+          {deps.map((r) => (
+            <article class="review">
+              <div class="who"><span class="avatar" aria-hidden="true">{r.n.charAt(0)}</span><div><div class="name">{r.n}</div><div class="meta">{r.m}</div></div></div>
+              <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
+              <blockquote>“{r.t}”</blockquote>
+            </article>
+          ))}
+        </div>
+        <p class="micro">Cada pessoa é única e os resultados variam de pessoa para pessoa.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap faq">
+        <div class="sec-head"><p class="eyebrow">Dúvidas frequentes</p><h2>Ficou alguma <em>dúvida</em>?</h2></div>
+        <div>
+          {perguntas.map((f) => (
+            <details class="qa"><summary>{f.q}<svg class="plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>{f.a}</p></details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section final">
+      <div class="wrap">
+        <p class="eyebrow">Agende sua consulta</p>
+        <h2>O primeiro passo é uma <em>conversa</em>.</h2>
+        <p class="lead">Me chama no WhatsApp, conta um pouco da sua rotina e a gente encontra o melhor horário para você.</p>
+        <div class="cta-row">
+          <a class="btn" href={wa(p.waText)} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Agendar minha consulta</span></a>
+        </div>
+        {rel.some((x) => x.publicado) && (
+          <div class="related" style="justify-content:center;margin-top:40px">
+            {rel.filter((x) => x.publicado).map((x) => <a class="link-fine" style="color:var(--mel)" href={`/${x.slug}/`}>{x.menu}</a>)}
+          </div>
+        )}
+        <p class="micro" style="color:#BCB5D4">{SITE.nome} · {SITE.crn}</p>
+      </div>
+    </section>
+  </main>
+  <Footer home={false} />
+  <WaFloat />
+</Base>

@@ -1,0 +1,36 @@
+---
+import { Picture } from 'astro:assets';
+import consultorio from '../assets/consultorio.webp';
+import online from '../assets/consulta-online.webp';
+import { SITE } from '../data/site';
+const sizes = '(max-width: 700px) 100vw, (max-width: 1020px) 50vw, 580px';
+---
+
+<section class="section" aria-labelledby="h-onde">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Onde eu atendo</p>
+      <h2 id="h-onde">No consultório ou onde você <em>estiver</em>.</h2>
+    </div>
+    <div class="places">
+      <article class="place">
+        <div class="media" data-reveal-img><Picture src={consultorio} alt="Consultório com sofá claro, parede de madeira, livros e plantas" widths={[600, 1200]} sizes={sizes} formats={['avif', 'webp']} fallbackFormat="webp" width={1200} height={844} loading="lazy" decoding="async" /></div>
+        <div class="body">
+          <span class="kicker"><svg aria-hidden="true"><use href="#i-pin"/></svg>Presencial</span>
+          <h3>Consultório no Largo do Machado</h3>
+          <p>Um espaço tranquilo e acolhedor, pertinho do metrô. Na primeira consulta você leva para casa um ímã de geladeira com uma frase para lembrar do seu propósito.</p>
+          <p class="addr">{SITE.endereco.linha}, {SITE.endereco.cidade}, {SITE.endereco.uf}<br /><a href={SITE.mapa} target="_blank" rel="noopener">Ver no mapa</a></p>
+        </div>
+      </article>
+      <article class="place">
+        <div class="media" data-reveal-img><Picture src={online} alt="Mulher sentada no sofá durante uma videochamada pelo tablet" widths={[500, 1000]} sizes={sizes} formats={['avif', 'webp']} fallbackFormat="webp" width={1000} height={625} loading="lazy" decoding="async" /></div>
+        <div class="body">
+          <span class="kicker"><svg aria-hidden="true"><use href="#i-laptop"/></svg>Online</span>
+          <h3>Consulta por videochamada</h3>
+          <p>O mesmo cuidado, o mesmo plano e o mesmo acompanhamento do presencial. A avaliação física vira uma autoavaliação guiada: eu te oriento, passo a passo, a medir peso e circunferências em casa.</p>
+          <p class="addr">Atendimento para qualquer lugar do Brasil, com materiais e suporte semanal pelo WhatsApp.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

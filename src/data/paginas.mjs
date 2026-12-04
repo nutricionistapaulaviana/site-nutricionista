@@ -1,0 +1,91 @@
+// Páginas de serviço (landing pages de intenção). Todo o conteúdo vem do protótipo aprovado pela cliente.
+// `publicado: false` => noindex, fora do sitemap e sem link interno.
+// Mude para `true` só depois que a Paula validar e o texto for ampliado.
+export const servicePages = [
+  {
+    slug: 'nutricao-esportiva',
+    publicado: false,
+    menu: 'Nutrição esportiva',
+    title: 'Nutrição esportiva no Rio de Janeiro e online | Paula Viana',
+    description:
+      'Plano alimentar calculado para o seu treino: musculação, corrida, vôlei, dança, yoga. Nutricionista esportiva no Largo do Machado (RJ) e online.',
+    eyebrow: 'Nutrição esportiva',
+    h1: 'Nutrição esportiva <em>calculada</em> para o seu treino.',
+    lead: 'Plano alimentar para musculação, corrida, vôlei, dança, yoga e outras modalidades. Mais energia, força e recuperação, com menos cansaço, dor e cãibra.',
+    waText: 'Olá, Paula! Vim pelo site e quero saber mais sobre nutrição esportiva.',
+    incluiTitulo: 'O que o acompanhamento esportivo <em>inclui</em>',
+    inclui: [
+      ['Plano calculado para o seu treino', 'Montado em cima da sua rotina, com lista de trocas variada.'],
+      ['Avaliação física completa', 'Peso, perimetria e percentual de gordura, com leitura dos seus exames.'],
+      ['Suplementação quando necessária', 'Indicada somente se fizer sentido para o seu caso.'],
+      ['Suporte semanal no WhatsApp', 'Para ajustar o que estiver difícil entre as consultas.'],
+    ],
+    faq: ['q1', 'q7'],
+    depoimentos: ['José Tavares', 'Bruno A.', 'Lucca W.'],
+    relacionadas: ['reeduque', 'consulta-online'],
+  },
+  {
+    slug: 'reeduque',
+    publicado: false,
+    menu: 'Reeduque',
+    title: 'Reeduque: programa de reeducação alimentar | Paula Viana',
+    description:
+      'Reeduque: dez etapas com consultas quinzenais ao vivo para mudar hábitos sem dieta restritiva. Com a nutricionista Paula Viana, no Rio ou online.',
+    eyebrow: 'Reeducação alimentar',
+    h1: 'Reeduque: autonomia <em>sem</em> dieta restritiva.',
+    lead: 'Dez etapas que unem consultas quinzenais ao vivo, integrando alimentação, mente, corpo e coração, para uma mudança de hábitos sustentável a longo prazo.',
+    waText: 'Olá, Paula! Vim pelo site e quero saber mais sobre o programa Reeduque.',
+    incluiTitulo: 'O que vem no <em>Reeduque</em>',
+    inclui: [
+      ['Quatro consultas tradicionais', 'Com tudo o que está incluído nelas, como plano alimentar e avaliação completa.'],
+      ['Cadernos de autoconhecimento', 'Mapeamento da sua rotina e dos seus padrões com a comida.'],
+      ['Comer intuitivo e eventos sociais', 'Mudança de hábitos e escolhas inteligentes no dia a dia.'],
+      ['Materiais extras', 'Vídeo, áudio e e-book, com reavaliações no caminho.'],
+    ],
+    faq: ['q2', 'q4', 'q5'],
+    depoimentos: ['Carolina T.', 'Francyla B.', 'Lydia C.'],
+    relacionadas: ['mindful-eating', 'nutricao-esportiva'],
+  },
+  {
+    slug: 'mindful-eating',
+    publicado: false,
+    menu: 'Mindful Eating',
+    title: 'Mindful Eating: comer com atenção plena | Paula Viana',
+    description:
+      'Programa vivencial de Mindful Eating, por videochamada: reconheça os tipos de fome e reduza o comer automático. Com a nutricionista Paula Viana.',
+    eyebrow: 'Atenção plena ao comer',
+    h1: 'Mindful Eating: escolhas guiadas pelos seus <em>valores</em>.',
+    lead: 'Um programa vivencial, ao vivo, para despertar a sua sabedoria interna, reconhecer os diferentes tipos de fome e reduzir o comer automático.',
+    waText: 'Olá, Paula! Vim pelo site e quero saber mais sobre o programa Mindful Eating.',
+    incluiTitulo: 'Como é o <em>Mindful Eating</em>',
+    inclui: [
+      ['8 a 12 encontros quinzenais', 'De 1h20, por videochamada.'],
+      ['Práticas e dinâmicas', 'Com e sem alimentos, aprendendo pela experiência direta.'],
+      ['Material de apoio a cada sessão', 'Diário de práticas e áudios.'],
+    ],
+    faq: ['q4', 'q8'],
+    depoimentos: ['Liviane C.', 'Leticia B.', 'Bruna Martins Araújo'],
+    relacionadas: ['reeduque', 'consulta-online'],
+  },
+  {
+    slug: 'consulta-online',
+    publicado: false,
+    menu: 'Consulta online',
+    title: 'Nutricionista online para todo o Brasil | Paula Viana',
+    description:
+      'Consulta de nutrição por videochamada, com o mesmo plano e acompanhamento do presencial. Avaliação guiada e suporte semanal no WhatsApp.',
+    eyebrow: 'Atendimento online',
+    h1: 'Consulta de nutrição <em>online</em>, onde você estiver.',
+    lead: 'O mesmo cuidado, o mesmo plano e o mesmo acompanhamento do presencial, por videochamada, para qualquer lugar do Brasil.',
+    waText: 'Olá, Paula! Vim pelo site e quero saber mais sobre a consulta online.',
+    incluiTitulo: 'Como funciona a consulta <em>online</em>',
+    inclui: [
+      ['Videochamada', 'Primeira consulta de cerca de 1h30, com análise da rotina alimentar e de treino.'],
+      ['Autoavaliação guiada', 'Eu te oriento, passo a passo, a medir peso e circunferências em casa, com uma fita métrica.'],
+      ['Materiais e suporte semanal', 'Tudo pelo WhatsApp, como no atendimento presencial.'],
+    ],
+    faq: ['q3', 'q9'],
+    depoimentos: ['Manuelle Rosa', 'Mariana Carvalho', 'Bruna Quaresma'],
+    relacionadas: ['reeduque', 'mindful-eating'],
+  },
+];
