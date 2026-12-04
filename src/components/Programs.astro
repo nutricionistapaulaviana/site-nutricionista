@@ -1,14 +1,17 @@
 ---
 import { programas, wa, servicePages } from '../data/site';
+import home from '../content/home.json';
+import { em } from '../lib/txt';
+const d = home.programasCab;
 const pub = new Map(servicePages.filter((p) => p.publicado).map((p) => [p.slug, p]));
 ---
 
 <section class="section alt" id="programas" aria-labelledby="h-programas">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Programas de atuação</p>
-      <h2 id="h-programas">Três caminhos, o mesmo <em>cuidado</em>.</h2>
-      <p class="lead">Na primeira conversa a gente escolhe junto o formato que faz mais sentido para o seu momento.</p>
+      <p class="eyebrow">{d.eyebrow}</p>
+      <h2 id="h-programas" set:html={em(d.titulo)} />
+      <p class="lead">{d.lead}</p>
     </div>
     <div class="programs">
       {programas.map((p) => (

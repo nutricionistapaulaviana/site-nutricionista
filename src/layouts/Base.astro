@@ -18,10 +18,12 @@ interface Props {
   path: string;
   schema: object;
   noindex?: boolean;
+  image?: string;
+  ogType?: 'website' | 'article';
 }
-const { title, description, path, schema, noindex = false } = Astro.props;
+const { title, description, path, schema, noindex = false, image, ogType = 'website' } = Astro.props;
 const canonical = `${SITE.url}${path}`;
-const og = `${SITE.url}/og-paula-viana.jpg`;
+const og = image ?? `${SITE.url}/og-paula-viana.jpg`;
 const ga = import.meta.env.PUBLIC_GA4_ID;
 const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION;
 ---
@@ -42,7 +44,7 @@ const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION;
     <meta name="theme-color" content="#FBF8F2" />
     {gsc && <meta name="google-site-verification" content={gsc} />}
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content={SITE.nomeNegocio} />
     <meta property="og:title" content={title} />

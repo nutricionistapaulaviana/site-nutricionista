@@ -1,0 +1,33 @@
+{
+  "nome": "Paula Viana",
+  "nomeNegocio": "Nutricionista Paula Viana",
+  "cargo": "Nutricionista esportiva e comportamental",
+  "crn": "CRN-4 13100728",
+  "telefone": "+55 21 99601-4118",
+  "telefoneExibido": "(21) 99601-4118",
+  "whatsapp": "5521996014118",
+  "email": "nutricionistapaulaviana@gmail.com",
+  "instagramUser": "@nutri.paulaviana",
+  "endereco": {
+    "linha": "Dois de Dezembro, Largo do Machado, 78, sala 517",
+    "cidade": "Rio de Janeiro",
+    "uf": "RJ",
+    "cep": "22221-901"
+  },
+  "mapa": "https://share.google/MaR4YfJXIATMZsYWg",
+  "social": {
+    "instagram": "https://www.instagram.com/nutri.paulaviana/",
+    "facebook": "https://www.facebook.com/nutripaulaviana/",
+    "substack": "https://substack.com/@paulaviananutri",
+    "youtube": "https://www.youtube.com/@paulavianaabreu"
+  },
+  "google": {
+    "nota": "5,0",
+    "total": 98
+  },
+  "seoHome": {
+    "title": "Nutricionista Esportiva no Rio de Janeiro | Paula Viana",
+    "description": "Nutricionista esportiva e comportamental no Largo do Machado, RJ, e online. Plano alimentar para o seu treino, reeducação alimentar e mindful eating."
+  },
+  "mensagemWhatsapp": "Olá, Paula! Vim pelo site e quero agendar uma consulta."
+}

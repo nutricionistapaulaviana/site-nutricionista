@@ -2,8 +2,10 @@
 import { SITE, nav, wa } from '../data/site';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-espiral.webp';
+import { postsPublicados } from '../lib/blog';
 const { home = true } = Astro.props;
 const base = home ? '' : '/';
+const temBlog = (await postsPublicados()).length > 0;
 ---
 
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -15,6 +17,7 @@ const base = home ? '' : '/';
     </a>
     <nav class="nav" aria-label="Seções">
       {nav.map(([href, label]) => <a href={`${base}${href}`}>{label}</a>)}
+      {temBlog && <a href="/blog/">Blog</a>}
     </nav>
     <div class="top-actions">
       <div class="social">

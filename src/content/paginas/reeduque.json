@@ -1,0 +1,44 @@
+{
+  "slug": "reeduque",
+  "publicado": false,
+  "menu": "Reeduque",
+  "seoTitulo": "Reeduque: programa de reeducação alimentar | Paula Viana",
+  "seoDescricao": "Reeduque: dez etapas com consultas quinzenais ao vivo para mudar hábitos sem dieta restritiva. Com a nutricionista Paula Viana, no Rio ou online.",
+  "eyebrow": "Reeducação alimentar",
+  "titulo": "Reeduque: autonomia *sem* dieta restritiva.",
+  "lead": "Dez etapas que unem consultas quinzenais ao vivo, integrando alimentação, mente, corpo e coração, para uma mudança de hábitos sustentável a longo prazo.",
+  "mensagemWhatsapp": "Olá, Paula! Vim pelo site e quero saber mais sobre o programa Reeduque.",
+  "incluiTitulo": "O que vem no *Reeduque*",
+  "inclui": [
+    {
+      "titulo": "Quatro consultas tradicionais",
+      "texto": "Com tudo o que está incluído nelas, como plano alimentar e avaliação completa."
+    },
+    {
+      "titulo": "Cadernos de autoconhecimento",
+      "texto": "Mapeamento da sua rotina e dos seus padrões com a comida."
+    },
+    {
+      "titulo": "Comer intuitivo e eventos sociais",
+      "texto": "Mudança de hábitos e escolhas inteligentes no dia a dia."
+    },
+    {
+      "titulo": "Materiais extras",
+      "texto": "Vídeo, áudio e e-book, com reavaliações no caminho."
+    }
+  ],
+  "perguntas": [
+    "Vou passar fome ou cortar o que gosto?",
+    "Qual é a diferença entre o atendimento, o Reeduque e o Mindful Eating?",
+    "Quantas consultas eu preciso fazer?"
+  ],
+  "depoimentos": [
+    "Carolina T.",
+    "Francyla B.",
+    "Lydia C."
+  ],
+  "relacionadas": [
+    "mindful-eating",
+    "nutricao-esportiva"
+  ]
+}

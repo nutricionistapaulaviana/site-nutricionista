@@ -1,0 +1,47 @@
+{
+  "programas": [
+    {
+      "slug": "atendimento-tradicional",
+      "etiqueta": "Consulta personalizada",
+      "titulo": "Atendimento tradicional",
+      "subtitulo": "Plano calculado para o seu corpo",
+      "texto": "Primeira consulta de cerca de 1h30, presencial ou online, com análise da sua rotina alimentar e de treino, leitura de exames e metas construídas junto com você.",
+      "itens": [
+        "Plano alimentar individualizado e lista de trocas variada",
+        "Avaliação física completa, com peso, perimetria e percentual de gordura",
+        "Retornos a cada 4 semanas, aproximadamente"
+      ],
+      "cta": "Falar sobre o atendimento",
+      "mensagemWhatsapp": "Olá, Paula! Vim pelo site e quero saber mais sobre o atendimento tradicional."
+    },
+    {
+      "slug": "reeduque",
+      "etiqueta": "Reeducação alimentar",
+      "titulo": "Reeduque",
+      "subtitulo": "Autonomia sem dieta restritiva",
+      "texto": "São dez etapas que unem consultas quinzenais ao vivo, integrando alimentação, mente, corpo e coração, com o intuito de promover uma mudança de hábitos condizente com os seus valores, para que sejam sustentáveis a longo prazo. Você tem tudo o que vem nas consultas tradicionais, com o bônus das ferramentas para auxiliar na mudança de comportamento.",
+      "itens": [
+        "Quatro consultas no formato tradicional, com tudo o que está incluído nelas",
+        "Cadernos de autoconhecimento e mapeamento da sua rotina",
+        "Comer intuitivo, mudança de hábitos e escolhas inteligentes para eventos sociais",
+        "Materiais extras em vídeo, áudio e e-book, com reavaliações no caminho"
+      ],
+      "cta": "Falar sobre o Reeduque",
+      "mensagemWhatsapp": "Olá, Paula! Vim pelo site e quero saber mais sobre o programa Reeduque."
+    },
+    {
+      "slug": "mindful-eating",
+      "etiqueta": "Atenção plena ao comer",
+      "titulo": "Mindful Eating",
+      "subtitulo": "Escolhas guiadas pelos seus valores",
+      "texto": "Um programa vivencial, ao vivo, para despertar a sua sabedoria interna, reconhecer os diferentes tipos de fome e reduzir o comer automático.",
+      "itens": [
+        "De 8 a 12 encontros quinzenais de 1h20, por videochamada",
+        "Práticas e dinâmicas com e sem alimentos, aprendendo pela experiência direta",
+        "Material de apoio a cada sessão, com diário de práticas e áudios"
+      ],
+      "cta": "Falar sobre o Mindful Eating",
+      "mensagemWhatsapp": "Olá, Paula! Vim pelo site e quero saber mais sobre o programa Mindful Eating."
+    }
+  ]
+}

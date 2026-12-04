@@ -1,0 +1,43 @@
+{
+  "slug": "nutricao-esportiva",
+  "publicado": false,
+  "menu": "Nutrição esportiva",
+  "seoTitulo": "Nutrição esportiva no Rio de Janeiro e online | Paula Viana",
+  "seoDescricao": "Plano alimentar calculado para o seu treino: musculação, corrida, vôlei, dança, yoga. Nutricionista esportiva no Largo do Machado (RJ) e online.",
+  "eyebrow": "Nutrição esportiva",
+  "titulo": "Nutrição esportiva *calculada* para o seu treino.",
+  "lead": "Plano alimentar para musculação, corrida, vôlei, dança, yoga e outras modalidades. Mais energia, força e recuperação, com menos cansaço, dor e cãibra.",
+  "mensagemWhatsapp": "Olá, Paula! Vim pelo site e quero saber mais sobre nutrição esportiva.",
+  "incluiTitulo": "O que o acompanhamento esportivo *inclui*",
+  "inclui": [
+    {
+      "titulo": "Plano calculado para o seu treino",
+      "texto": "Montado em cima da sua rotina, com lista de trocas variada."
+    },
+    {
+      "titulo": "Avaliação física completa",
+      "texto": "Peso, perimetria e percentual de gordura, com leitura dos seus exames."
+    },
+    {
+      "titulo": "Suplementação quando necessária",
+      "texto": "Indicada somente se fizer sentido para o seu caso."
+    },
+    {
+      "titulo": "Suporte semanal no WhatsApp",
+      "texto": "Para ajustar o que estiver difícil entre as consultas."
+    }
+  ],
+  "perguntas": [
+    "Preciso ser atleta?",
+    "Tenho pouco tempo e não gosto de cozinhar. Funciona para mim?"
+  ],
+  "depoimentos": [
+    "José Tavares",
+    "Bruno A.",
+    "Lucca W."
+  ],
+  "relacionadas": [
+    "reeduque",
+    "consulta-online"
+  ]
+}

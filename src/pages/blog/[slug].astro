@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+import { getImage, Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icons from '../../components/Icons.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import WaFloat from '../../components/WaFloat.astro';
+import { SITE, wa } from '../../data/site';
+import { postsPublicados, dataBR } from '../../lib/blog';
+import { buildSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await postsPublicados();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const path = `/blog/${post.id}/`;
+const capa = post.data.cover ? await getImage({ src: post.data.cover, format: 'jpg', width: 1200, height: 630, fit: 'cover' }) : undefined;
+const imagem = capa ? `${SITE.url}${capa.src}` : undefined;
+const schema = buildSchema({
+  path,
+  title: post.data.title,
+  description: post.data.description,
+  crumbs: [{ name: 'Blog', path: '/blog/' }, { name: post.data.title, path }],
+  article: { headline: post.data.title, datePublished: post.data.date, dateModified: post.data.updated, image: imagem },
+});
+---
+
+<Base title={`${post.data.title} | Paula Viana`} description={post.data.description} path={path} schema={schema} image={imagem} ogType="article">
+  <Icons />
+  <Header home={false} />
+  <main id="conteudo">
+    <article>
+      <section class="page-hero">
+        <div class="wrap">
+          <p class="crumbs"><a href="/">Início</a> / <a href="/blog/">Blog</a></p>
+          <p class="eyebrow">{dataBR(post.data.date)}</p>
+          <h1>{post.data.title}</h1>
+          <p class="lead">{post.data.description}</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="wrap">
+          {post.data.cover && (
+            <Picture src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[600, 1100]} sizes="(max-width: 800px) 100vw, 760px" formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" fetchpriority="high" style="width:100%;max-width:760px;height:auto;margin-bottom:34px" />
+          )}
+          <div class="prose"><Content /></div>
+          {post.data.updated && <p class="micro" style="margin-top:30px">Atualizado em {dataBR(post.data.updated)}</p>}
+          <aside class="inc" style="max-width:760px;margin-top:44px">
+            <b>{SITE.nome}, {SITE.cargo.toLowerCase()} · {SITE.crn}</b>
+            <p>Este conteúdo é informativo e não substitui uma consulta com nutricionista.</p>
+            <p><a class="link-fine" href={wa()} target="_blank" rel="noopener">Falar com a Paula no WhatsApp <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          </aside>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer home={false} />
+  <WaFloat />
+</Base>

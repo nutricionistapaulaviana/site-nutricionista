@@ -1,0 +1,39 @@
+{
+  "slug": "consulta-online",
+  "publicado": false,
+  "menu": "Consulta online",
+  "seoTitulo": "Nutricionista online para todo o Brasil | Paula Viana",
+  "seoDescricao": "Consulta de nutrição por videochamada, com o mesmo plano e acompanhamento do presencial. Avaliação guiada e suporte semanal no WhatsApp.",
+  "eyebrow": "Atendimento online",
+  "titulo": "Consulta de nutrição *online*, onde você estiver.",
+  "lead": "O mesmo cuidado, o mesmo plano e o mesmo acompanhamento do presencial, por videochamada, para qualquer lugar do Brasil.",
+  "mensagemWhatsapp": "Olá, Paula! Vim pelo site e quero saber mais sobre a consulta online.",
+  "incluiTitulo": "Como funciona a consulta *online*",
+  "inclui": [
+    {
+      "titulo": "Videochamada",
+      "texto": "Primeira consulta de cerca de 1h30, com análise da rotina alimentar e de treino."
+    },
+    {
+      "titulo": "Autoavaliação guiada",
+      "texto": "Eu te oriento, passo a passo, a medir peso e circunferências em casa, com uma fita métrica."
+    },
+    {
+      "titulo": "Materiais e suporte semanal",
+      "texto": "Tudo pelo WhatsApp, como no atendimento presencial."
+    }
+  ],
+  "perguntas": [
+    "Como é a consulta online?",
+    "Qual é o valor da consulta?"
+  ],
+  "depoimentos": [
+    "Manuelle Rosa",
+    "Mariana Carvalho",
+    "Bruna Quaresma"
+  ],
+  "relacionadas": [
+    "reeduque",
+    "mindful-eating"
+  ]
+}

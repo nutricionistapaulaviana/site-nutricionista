@@ -1,0 +1,221 @@
+{
+  "hero": {
+    "eyebrow": "Nutricionista esportiva e comportamental",
+    "titulo": "Nutrição muito além das *calorias*.",
+    "lead": "Um plano feito para o seu treino e para a sua rotina, com o apoio necessário para que a comida seja mola propulsora para a realização dos seus sonhos. Para você emagrecer sem sofrimento, ter mais energia e viver com mais leveza.",
+    "cta": "Agendar minha consulta",
+    "micro": "Presencial no Largo do Machado (RJ) ou online para todo o Brasil",
+    "fundo": "/src/assets/uploads/consultorio.webp",
+    "foto": "/src/assets/uploads/paula-hero.webp",
+    "fotoAlt": "Paula Viana sorrindo, sentada no sofá do consultório",
+    "faixa": [
+      "Programas de acompanhamento",
+      "Atendimento presencial e online"
+    ]
+  },
+  "dores": {
+    "eyebrow": "Isso parece com você",
+    "titulo": "Você sabe o que deveria comer. O difícil é *conseguir*.",
+    "itens": [
+      {
+        "titulo": "A rotina não deixa",
+        "texto": "O trabalho aperta, o almoço sai fora de hora e a fome aparece o dia inteiro."
+      },
+      {
+        "titulo": "A vontade de doce",
+        "texto": "No fim do dia bate a vontade de doce. E logo depois vem a culpa."
+      },
+      {
+        "titulo": "O treino não rende",
+        "texto": "Você treina, mas sente cansaço, dor ou não vê o corpo responder."
+      },
+      {
+        "titulo": "Dieta que não dura",
+        "texto": "Já fez dietas que funcionaram por duas semanas. Depois, tudo voltou."
+      }
+    ],
+    "fecho": "Não é falta de força de vontade. Falta um plano que respeite a sua rotina e a sua história com a comida.",
+    "fechoCta": "Quero um plano para mim"
+  },
+  "abordagem": {
+    "eyebrow": "Uma nova forma de cuidar",
+    "titulo": "Nutrição sem *terrorismo*.",
+    "lead": "Aqui a comida não é inimiga nem prêmio. Você não vai passar fome nem cortar tudo o que gosta. A gente junta ciência e escuta para construir um caminho que cabe na sua vida.",
+    "pilares": [
+      {
+        "titulo": "Corpo forte",
+        "texto": "Plano calculado para o seu tipo de treino: musculação, corrida, vôlei, dança, yoga etc."
+      },
+      {
+        "titulo": "Mente presente",
+        "texto": "Práticas simples para comer com atenção, sair do automático e escolher com consciência."
+      },
+      {
+        "titulo": "Vida real",
+        "texto": "Opções práticas, lista de trocas e ajuda para organizar compras, marmitas e horários."
+      }
+    ],
+    "citacao": "Precisamos aprender a gostar do que nos faz bem.",
+    "citacaoAutor": "Paula Viana",
+    "metas": [
+      {
+        "titulo": "Emagrecer com leveza",
+        "texto": "Sem passar fome, sem cortar tudo o que você gosta e sem o efeito sanfona."
+      },
+      {
+        "titulo": "Render mais no treino",
+        "texto": "Mais energia, força e recuperação. Menos cansaço, dor e cãibra."
+      },
+      {
+        "titulo": "Fazer as pazes com a comida",
+        "texto": "Reduzir o comer automático, por ansiedade ou como recompensa."
+      }
+    ]
+  },
+  "programasCab": {
+    "eyebrow": "Programas de atuação",
+    "titulo": "Três caminhos, o mesmo *cuidado*.",
+    "lead": "Na primeira conversa a gente escolhe junto o formato que faz mais sentido para o seu momento."
+  },
+  "metodo": {
+    "eyebrow": "Como funciona",
+    "titulo": "Um passo de cada vez. Sem pressa e sem *pausa*.",
+    "paragrafos": [
+      "Se você observar o logo, vai perceber a inspiração na espiral de Fibonacci, um símbolo de crescimento, evolução e continuidade.",
+      "Cada nova volta nasce da anterior e se expande um pouco mais. Assim também acreditamos que acontece a nossa relação com a alimentação: cada aprendizado sustenta o próximo passo."
+    ],
+    "destaque": "Um processo leve, contínuo e respeitoso com o seu tempo.",
+    "passos": [
+      {
+        "titulo": "Escuta",
+        "texto": "Primeiro, a sua história. A gente conversa sobre rotina, treinos, sono, estresse e a sua relação com a comida."
+      },
+      {
+        "titulo": "Plano",
+        "texto": "Você recebe um plano alimentar calculado para o seu treino e montado em cima da sua rotina, com uma lista de trocas bem variada."
+      },
+      {
+        "titulo": "Consciência",
+        "texto": "Com as ferramentas do Reeduque e do Mindful Eating, você entende por que come do jeito que come e aprende novos caminhos."
+      },
+      {
+        "titulo": "Autonomia",
+        "texto": "Com acompanhamento de perto, você ganha segurança para fazer boas escolhas por conta própria, sem depender de dieta."
+      }
+    ]
+  },
+  "incluido": {
+    "eyebrow": "O que você recebe",
+    "titulo": "Tudo o que vem no seu *acompanhamento*.",
+    "fundo": "/src/assets/uploads/fundo-incluido.webp",
+    "itens": [
+      {
+        "titulo": "Consulta com escuta de verdade",
+        "texto": "Cerca de 1h30 na primeira vez, para você contar a sua história, sem julgamento."
+      },
+      {
+        "titulo": "Plano alimentar individual",
+        "texto": "Calculado para o seu corpo, o seu treino e o seu dia a dia, com lista de trocas variada."
+      },
+      {
+        "titulo": "Avaliação completa",
+        "texto": "Peso, perimetria e percentual de gordura, leitura dos seus exames e suplementação quando necessária."
+      },
+      {
+        "titulo": "Suporte semanal no WhatsApp",
+        "texto": "Toda semana eu te chamo para saber como você está e ajudar no que estiver difícil."
+      },
+      {
+        "titulo": "Diário alimentar",
+        "texto": "Acompanhamento das suas refeições no dia a dia, para ajustar o plano com base na vida real."
+      },
+      {
+        "titulo": "Materiais de apoio",
+        "texto": "Guias e conteúdos escolhidos para a dificuldade que você está vivendo no momento."
+      }
+    ],
+    "cta": "Quero começar"
+  },
+  "onde": {
+    "eyebrow": "Onde eu atendo",
+    "titulo": "No consultório ou onde você *estiver*.",
+    "presencial": {
+      "foto": "/src/assets/uploads/consultorio.webp",
+      "fotoAlt": "Consultório com sofá claro, parede de madeira, livros e plantas",
+      "rotulo": "Presencial",
+      "titulo": "Consultório no Largo do Machado",
+      "texto": "Um espaço tranquilo e acolhedor, pertinho do metrô. Na primeira consulta você leva para casa um ímã de geladeira com uma frase para lembrar do seu propósito."
+    },
+    "online": {
+      "foto": "/src/assets/uploads/consulta-online.webp",
+      "fotoAlt": "Mulher sentada no sofá durante uma videochamada pelo tablet",
+      "rotulo": "Online",
+      "titulo": "Consulta por videochamada",
+      "texto": "O mesmo cuidado, o mesmo plano e o mesmo acompanhamento do presencial. A avaliação física vira uma autoavaliação guiada: eu te oriento, passo a passo, a medir peso e circunferências em casa.",
+      "rodape": "Atendimento para qualquer lugar do Brasil, com materiais e suporte semanal pelo WhatsApp."
+    }
+  },
+  "depoimentosCab": {
+    "eyebrow": "Quem já passou por aqui",
+    "titulo": "As palavras de quem fez o *caminho*.",
+    "chipsRotulo": "Mais citados nas avaliações:",
+    "chips": [
+      {
+        "rotulo": "nutrição esportiva",
+        "qtd": 22
+      },
+      {
+        "rotulo": "profissional",
+        "qtd": 19
+      },
+      {
+        "rotulo": "objetivo",
+        "qtd": 12
+      },
+      {
+        "rotulo": "consciência",
+        "qtd": 7
+      },
+      {
+        "rotulo": "alimentação intuitiva",
+        "qtd": 6
+      }
+    ],
+    "rodape": "Avaliações públicas no Google e depoimentos de pacientes. Cada pessoa é única e os resultados variam de pessoa para pessoa."
+  },
+  "sobre": {
+    "eyebrow": "Quem vai cuidar de você",
+    "titulo": "Oi, eu sou a *Paula*.",
+    "foto": "/src/assets/uploads/paula-sobre.webp",
+    "fotoAlt": "Paula Viana sorrindo, sentada à mesa com o notebook",
+    "bio": [
+      "Minha primeira faculdade foi Educação Física, porque sempre amei esporte. Mas foi ao descobrir o poder da reeducação alimentar que eu me apaixonei pela Nutrição. Mudando os meus hábitos, vi a minha performance melhorar e o meu corpo mudar, e o melhor de tudo: sem passar fome.",
+      "Com o tempo entendi que a alimentação vai muito além da transformação física. Ela é também um caminho de autoconhecimento. Através de práticas que despertam a consciência alimentar, a gente se conecta com as necessidades reais do corpo, da mente e da alma.",
+      "Hoje eu ajudo você a fazer esse caminho, com um plano calculado para o seu treino, ferramentas para mudar hábitos e muito acolhimento."
+    ],
+    "assinatura": "Desenvolva sua querência!"
+  },
+  "duvidasCab": {
+    "eyebrow": "Dúvidas frequentes",
+    "titulo": "Ficou alguma *dúvida*?",
+    "lead": "Se a sua pergunta não estiver aqui, é só me chamar no WhatsApp."
+  },
+  "final": {
+    "eyebrow": "Agende sua consulta",
+    "titulo": "O primeiro passo é uma *conversa*.",
+    "lead": "Me chama no WhatsApp, conta um pouco da sua rotina e a gente encontra o melhor horário para você.",
+    "cta": "Agendar minha consulta",
+    "micro": "Presencial no Rio ou online · resposta pelo WhatsApp",
+    "querencia": "Que sua alimentação seja mola propulsora para a realização dos seus sonhos.",
+    "substackTitulo": "Para ver mais do meu trabalho, visite minha Substack.",
+    "substackTexto": "Textos sobre alimentação consciente, comportamento e nutrição esportiva, publicados por mim.",
+    "substackCta": "Ler na Substack"
+  },
+  "blog": {
+    "eyebrow": "Blog",
+    "titulo": "Nutrição com *atenção*.",
+    "intro": "Artigos sobre alimentação, treino e a relação com a comida.",
+    "seoTitulo": "Blog de nutrição esportiva e comportamental | Paula Viana",
+    "seoDescricao": "Artigos da nutricionista Paula Viana sobre alimentação, treino, reeducação alimentar e mindful eating."
+  }
+}

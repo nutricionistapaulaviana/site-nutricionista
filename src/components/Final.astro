@@ -1,23 +1,26 @@
 ---
 import Spiral from './Spiral.astro';
 import { SITE, wa } from '../data/site';
+import home from '../content/home.json';
+import { em } from '../lib/txt';
+const d = home.final;
 ---
 
 <section class="section final" aria-labelledby="h-final">
   <Spiral variant="final" />
   <div class="wrap">
-    <p class="eyebrow">Agende sua consulta</p>
-    <h2 id="h-final">O primeiro passo é uma <em>conversa</em>.</h2>
-    <p class="lead">Me chama no WhatsApp, conta um pouco da sua rotina e a gente encontra o melhor horário para você.</p>
+    <p class="eyebrow">{d.eyebrow}</p>
+    <h2 id="h-final" set:html={em(d.titulo)} />
+    <p class="lead">{d.lead}</p>
     <div class="cta-row">
-      <a class="btn" href={wa()} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Agendar minha consulta</span></a>
-      <p class="micro">Presencial no Rio ou online · resposta pelo WhatsApp</p>
+      <a class="btn" href={wa()} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>{d.cta}</span></a>
+      <p class="micro">{d.micro}</p>
     </div>
-    <p class="querencia">Que sua alimentação seja mola propulsora para a realização dos seus sonhos.</p>
+    <p class="querencia">{d.querencia}</p>
     <a class="substack-bar" href={SITE.social.substack} target="_blank" rel="noopener">
       <span class="sb-ic"><svg aria-hidden="true"><use href="#i-substack"/></svg></span>
-      <span class="sb-txt"><b>Para ver mais do meu trabalho, visite minha Substack.</b><span>Textos sobre alimentação consciente, comportamento e nutrição esportiva, publicados por mim.</span></span>
-      <span class="sb-cta">Ler na Substack <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <span class="sb-txt"><b>{d.substackTitulo}</b><span>{d.substackTexto}</span></span>
+      <span class="sb-cta">{d.substackCta} <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></span>
     </a>
     <div class="contacts">
       <div class="contact"><span class="k">Consultório</span><span class="v">{SITE.endereco.linha}<br />{SITE.endereco.cidade}, {SITE.endereco.uf}</span><a class="link-fine" href={SITE.mapa} target="_blank" rel="noopener">Abrir no mapa <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>

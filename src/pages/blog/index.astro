@@ -1,0 +1,58 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icons from '../../components/Icons.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import WaFloat from '../../components/WaFloat.astro';
+import home from '../../content/home.json';
+import { em } from '../../lib/txt';
+import { postsPublicados, dataBR } from '../../lib/blog';
+import { buildSchema } from '../../lib/schema';
+
+const d = home.blog;
+const posts = await postsPublicados();
+const schema = buildSchema({
+  path: '/blog/',
+  title: d.seoTitulo,
+  description: d.seoDescricao,
+  crumbs: [{ name: 'Blog', path: '/blog/' }],
+});
+---
+
+<Base title={d.seoTitulo} description={d.seoDescricao} path="/blog/" schema={schema} noindex={posts.length === 0}>
+  <Icons />
+  <Header home={false} />
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Início</a> / Blog</p>
+        <p class="eyebrow">{d.eyebrow}</p>
+        <h1 set:html={em(d.titulo)} />
+        <p class="lead">{d.intro}</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        {posts.length === 0 && <p class="lead">Em breve, novos artigos.</p>}
+        <div class="programs">
+          {posts.map((p) => (
+            <article class="program">
+              {p.data.cover && (
+                <a href={`/blog/${p.id}/`} tabindex="-1" aria-hidden="true">
+                  <Picture src={p.data.cover} alt="" widths={[400, 800]} sizes="(max-width: 700px) 100vw, 360px" formats={['avif', 'webp']} fallbackFormat="webp" loading="lazy" decoding="async" style="width:100%;height:auto;margin-bottom:18px" />
+                </a>
+              )}
+              <span class="tag">{dataBR(p.data.date)}</span>
+              <h2 style="font-size:1.5rem"><a href={`/blog/${p.id}/`} style="color:inherit;text-decoration:none">{p.data.title}</a></h2>
+              <p>{p.data.description}</p>
+              <a class="link-fine" href={`/blog/${p.id}/`}>Ler artigo <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer home={false} />
+  <WaFloat />
+</Base>

@@ -1,14 +1,17 @@
 ---
 import { reviews, SITE } from '../data/site';
+import home from '../content/home.json';
+import { em } from '../lib/txt';
+const d = home.depoimentosCab;
 ---
 
 <section class="section alt" id="avaliacoes" aria-labelledby="h-rev">
   <div class="wrap">
     <div class="rev-head">
       <div>
-        <p class="eyebrow">Quem já passou por aqui</p>
-        <h2 id="h-rev">As palavras de quem fez o <em>caminho</em>.</h2>
-        <div class="chips"><span class="lbl">Mais citados nas avaliações:</span><span class="chip">nutrição esportiva<b>22</b></span><span class="chip">profissional<b>19</b></span><span class="chip">objetivo<b>12</b></span><span class="chip">consciência<b>7</b></span><span class="chip">alimentação intuitiva<b>6</b></span></div>
+        <p class="eyebrow">{d.eyebrow}</p>
+        <h2 id="h-rev" set:html={em(d.titulo)} />
+        <div class="chips"><span class="lbl">{d.chipsRotulo}</span>{d.chips.map((c) => <span class="chip">{c.rotulo}<b>{c.qtd}</b></span>)}</div>
       </div>
       <div class="score">
         <svg class="g" aria-hidden="true"><use href="#i-g"/></svg>
@@ -43,7 +46,7 @@ import { reviews, SITE } from '../data/site';
       </div>
     </div>
     <div class="rev-foot">
-      <span>Avaliações públicas no Google e depoimentos de pacientes. Cada pessoa é única e os resultados variam de pessoa para pessoa.</span>
+      <span>{d.rodape}</span>
       <a class="link-fine" href={SITE.mapa} target="_blank" rel="noopener">Ver todas no Google <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>

@@ -1,13 +1,16 @@
 ---
 import { faq } from '../data/site';
+import home from '../content/home.json';
+import { em } from '../lib/txt';
+const d = home.duvidasCab;
 ---
 
 <section class="section" id="duvidas" aria-labelledby="h-faq">
   <div class="wrap faq">
     <div class="sec-head">
-      <p class="eyebrow">Dúvidas frequentes</p>
-      <h2 id="h-faq">Ficou alguma <em>dúvida</em>?</h2>
-      <p class="lead">Se a sua pergunta não estiver aqui, é só me chamar no WhatsApp.</p>
+      <p class="eyebrow">{d.eyebrow}</p>
+      <h2 id="h-faq" set:html={em(d.titulo)} />
+      <p class="lead">{d.lead}</p>
     </div>
     <div>
       {faq.map((f) => (

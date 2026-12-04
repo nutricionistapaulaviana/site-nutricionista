@@ -50,3 +50,28 @@ Copie `.env.example` para `.env` (ou configure na Vercel).
 2. Perfil da Empresa no Google: confirmar que o site é `https://paulaviananutricionista.com.br/` e que nome, endereço e telefone são iguais aos do site.
 3. Testar com o Teste de Resultados Rich e o PageSpeed Insights.
 4. Bing Webmaster Tools: importar o site do Search Console.
+
+## Painel de edição (/admin)
+
+Painel estático (Sveltia CMS). A cliente edita textos, fotos, FAQ, depoimentos e blog. Cada salvamento vira um commit no GitHub e a Vercel publica sozinha.
+
+### Configuração única (feita pelo desenvolvedor)
+
+1. GitHub → Settings → Developer settings → OAuth Apps → New OAuth App.
+   - Homepage URL: `https://paulaviananutricionista.com.br`
+   - Authorization callback URL: `https://paulaviananutricionista.com.br/api/callback` (antes do DNS: `https://site-nutricionista-opal.vercel.app/api/callback`).
+2. Gere o Client Secret.
+3. Vercel → Project → Settings → Environment Variables: `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET`. Faça um novo deploy.
+4. Dê à cliente acesso de escrita ao repositório (Settings → Collaborators). Ela precisa de uma conta GitHub.
+5. Acesso: `/admin/` → "Sign In with GitHub".
+
+Um OAuth App aceita só uma callback. Ao trocar de domínio, atualize a URL no GitHub.
+
+### Como funciona
+
+- Conteúdo em `src/content/*.json` e `src/content/blog/*.md`. Imagens em `src/assets/uploads` e `src/assets/blog`.
+- Campos de título aceitam `*palavra*` para itálico.
+- Se uma edição quebrar o build, a Vercel mantém a versão anterior no ar.
+- Artigos novos nascem como rascunho. Desligue "Rascunho" para publicar.
+- Páginas de serviço vêm desligadas (noindex, fora do mapa do site). Ligue "Publicada" depois de revisar o texto.
+- `public/admin/sveltia-cms.js` é uma cópia do pacote `@sveltia/cms`. Para atualizar: `npm update @sveltia/cms` e copie `node_modules/@sveltia/cms/dist/sveltia-cms.js` para `public/admin/`.

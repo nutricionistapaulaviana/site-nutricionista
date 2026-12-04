@@ -90,9 +90,10 @@ type Opts = {
   faqIds?: string[];
   crumbs?: { name: string; path: string }[];
   type?: string;
+  article?: { datePublished: Date; dateModified?: Date; image?: string; headline: string };
 };
 
-export function buildSchema({ path, title, description, faqIds, crumbs, type = 'WebPage' }: Opts) {
+export function buildSchema({ path, title, description, faqIds, crumbs, type = 'WebPage', article }: Opts) {
   const url = `${U}${path}`;
   const graph: object[] = [
     website,
@@ -110,6 +111,21 @@ export function buildSchema({ path, title, description, faqIds, crumbs, type = '
       primaryImageOfPage: { '@type': 'ImageObject', url: `${U}/og-paula-viana.jpg`, width: 1200, height: 630 },
     },
   ];
+  if (article) {
+    graph.push({
+      '@type': 'BlogPosting',
+      '@id': `${url}#artigo`,
+      mainEntityOfPage: { '@id': `${url}#webpage` },
+      headline: article.headline,
+      description,
+      inLanguage: 'pt-BR',
+      datePublished: article.datePublished.toISOString(),
+      dateModified: (article.dateModified ?? article.datePublished).toISOString(),
+      image: article.image ?? `${U}/og-paula-viana.jpg`,
+      author: { '@id': ID.pessoa },
+      publisher: { '@id': ID.negocio },
+    });
+  }
   if (crumbs?.length) {
     graph.push({
       '@type': 'BreadcrumbList',

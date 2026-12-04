@@ -1,27 +1,28 @@
 ---
 import { Picture, Image } from 'astro:assets';
 import logo from '../assets/logo-espiral.webp';
-import foto from '../assets/paula-sobre.webp';
 import { SITE, credenciais } from '../data/site';
+import home from '../content/home.json';
+import { em } from '../lib/txt';
+import { img } from '../lib/img';
+const d = home.sobre;
 ---
 
 <section class="section about" id="sobre" aria-labelledby="h-sobre">
   <Image class="ghost" src={logo} alt="" aria-hidden="true" width={190} height={137} format="webp" loading="lazy" decoding="async" />
   <div class="wrap">
-    <div class="photo" data-reveal-img><Picture src={foto} alt="Paula Viana sorrindo, sentada à mesa com o notebook" widths={[400, 640]} sizes="(max-width: 1020px) 420px, 440px" formats={['avif', 'webp']} fallbackFormat="webp" width={640} height={800} loading="lazy" decoding="async" /></div>
+    <div class="photo" data-reveal-img><Picture src={img(d.foto)} alt={d.fotoAlt} widths={[400, 640]} sizes="(max-width: 1020px) 420px, 440px" formats={['avif', 'webp']} fallbackFormat="webp" loading="lazy" decoding="async" /></div>
     <div>
-      <p class="eyebrow">Quem vai cuidar de você</p>
-      <h2 id="h-sobre">Oi, eu sou a <em>Paula</em>.</h2>
-      <p class="role">Nutricionista esportiva e comportamental · {SITE.crn}</p>
+      <p class="eyebrow">{d.eyebrow}</p>
+      <h2 id="h-sobre" set:html={em(d.titulo)} />
+      <p class="role">{SITE.cargo} · {SITE.crn}</p>
       <div class="bio">
-        <p>Minha primeira faculdade foi Educação Física, porque sempre amei esporte. Mas foi ao descobrir o poder da reeducação alimentar que eu me apaixonei pela Nutrição. Mudando os meus hábitos, vi a minha performance melhorar e o meu corpo mudar, e o melhor de tudo: sem passar fome.</p>
-        <p>Com o tempo entendi que a alimentação vai muito além da transformação física. Ela é também um caminho de autoconhecimento. Através de práticas que despertam a consciência alimentar, a gente se conecta com as necessidades reais do corpo, da mente e da alma.</p>
-        <p>Hoje eu ajudo você a fazer esse caminho, com um plano calculado para o seu treino, ferramentas para mudar hábitos e muito acolhimento.</p>
+        {d.bio.map((p) => <p>{p}</p>)}
       </div>
       <ul class="creds">
         {credenciais.map(([b, resto]) => <li><span><b>{b}</b>{resto}</span></li>)}
       </ul>
-      <p class="signature">Desenvolva sua querência!</p>
+      <p class="signature">{d.assinatura}</p>
     </div>
   </div>
 </section>

@@ -1,0 +1,28 @@
+---
+import { postsPublicados, dataBR } from '../lib/blog';
+const posts = (await postsPublicados()).slice(0, 3);
+---
+
+{
+  posts.length > 0 && (
+    <section class="section alt" aria-labelledby="h-blog">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Blog</p>
+          <h2 id="h-blog">Últimos <em>artigos</em>.</h2>
+        </div>
+        <div class="programs">
+          {posts.map((p) => (
+            <article class="program">
+              <span class="tag">{dataBR(p.data.date)}</span>
+              <h3><a href={`/blog/${p.id}/`} style="color:inherit;text-decoration:none">{p.data.title}</a></h3>
+              <p>{p.data.description}</p>
+              <a class="link-fine" href={`/blog/${p.id}/`}>Ler artigo <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+          ))}
+        </div>
+        <div class="center-cta"><a class="link-fine" href="/blog/">Ver todos os artigos</a></div>
+      </div>
+    </section>
+  )
+}

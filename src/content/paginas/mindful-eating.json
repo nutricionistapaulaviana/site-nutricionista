@@ -1,0 +1,39 @@
+{
+  "slug": "mindful-eating",
+  "publicado": false,
+  "menu": "Mindful Eating",
+  "seoTitulo": "Mindful Eating: comer com atenção plena | Paula Viana",
+  "seoDescricao": "Programa vivencial de Mindful Eating, por videochamada: reconheça os tipos de fome e reduza o comer automático. Com a nutricionista Paula Viana.",
+  "eyebrow": "Atenção plena ao comer",
+  "titulo": "Mindful Eating: escolhas guiadas pelos seus *valores*.",
+  "lead": "Um programa vivencial, ao vivo, para despertar a sua sabedoria interna, reconhecer os diferentes tipos de fome e reduzir o comer automático.",
+  "mensagemWhatsapp": "Olá, Paula! Vim pelo site e quero saber mais sobre o programa Mindful Eating.",
+  "incluiTitulo": "Como é o *Mindful Eating*",
+  "inclui": [
+    {
+      "titulo": "8 a 12 encontros quinzenais",
+      "texto": "De 1h20, por videochamada."
+    },
+    {
+      "titulo": "Práticas e dinâmicas",
+      "texto": "Com e sem alimentos, aprendendo pela experiência direta."
+    },
+    {
+      "titulo": "Material de apoio a cada sessão",
+      "texto": "Diário de práticas e áudios."
+    }
+  ],
+  "perguntas": [
+    "Qual é a diferença entre o atendimento, o Reeduque e o Mindful Eating?",
+    "Em quanto tempo vou ver resultado?"
+  ],
+  "depoimentos": [
+    "Liviane C.",
+    "Leticia B.",
+    "Bruna Martins Araújo"
+  ],
+  "relacionadas": [
+    "reeduque",
+    "consulta-online"
+  ]
+}

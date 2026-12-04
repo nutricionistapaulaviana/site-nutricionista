@@ -1,26 +1,24 @@
 ---
 import { getImage } from 'astro:assets';
-import fundo from '../assets/fundo-incluido.webp';
 import { wa } from '../data/site';
-const bg = await getImage({ src: fundo, format: 'webp', width: 900, quality: 60 });
+import home from '../content/home.json';
+import { em } from '../lib/txt';
+import { img } from '../lib/img';
+const d = home.incluido;
+const bg = await getImage({ src: img(d.fundo), format: 'webp', width: 900, quality: 60 });
 ---
 
 <section class="section included" aria-labelledby="h-inclui" style={`--bg-img:url(${bg.src})`}>
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">O que você recebe</p>
-      <h2 id="h-inclui">Tudo o que vem no seu <em>acompanhamento</em>.</h2>
+      <p class="eyebrow">{d.eyebrow}</p>
+      <h2 id="h-inclui" set:html={em(d.titulo)} />
     </div>
     <div class="inc-grid">
-      <div class="inc"><b>Consulta com escuta de verdade</b><p>Cerca de 1h30 na primeira vez, para você contar a sua história, sem julgamento.</p></div>
-      <div class="inc"><b>Plano alimentar individual</b><p>Calculado para o seu corpo, o seu treino e o seu dia a dia, com lista de trocas variada.</p></div>
-      <div class="inc"><b>Avaliação completa</b><p>Peso, perimetria e percentual de gordura, leitura dos seus exames e suplementação quando necessária.</p></div>
-      <div class="inc"><b>Suporte semanal no WhatsApp</b><p>Toda semana eu te chamo para saber como você está e ajudar no que estiver difícil.</p></div>
-      <div class="inc"><b>Diário alimentar</b><p>Acompanhamento das suas refeições no dia a dia, para ajustar o plano com base na vida real.</p></div>
-      <div class="inc"><b>Materiais de apoio</b><p>Guias e conteúdos escolhidos para a dificuldade que você está vivendo no momento.</p></div>
+      {d.itens.map((i) => <div class="inc"><b>{i.titulo}</b><p>{i.texto}</p></div>)}
     </div>
     <div class="center-cta">
-      <a class="btn" href={wa()} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Quero começar</span></a>
+      <a class="btn" href={wa()} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>{d.cta}</span></a>
     </div>
   </div>
 </section>
