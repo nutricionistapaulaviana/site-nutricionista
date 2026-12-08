@@ -405,3 +405,12 @@
   /* Área de toque dos pontos do carrossel (mínimo 24px) */
   .dots{gap:0}
   .dots button{box-sizing:content-box;padding:9px;background-clip:content-box}
+
+/* Desempenho no celular: sem desfoque de fundo (backdrop-filter), com fundos mais opacos */
+@media (max-width:700px){
+  .topbar,.hero-panel,.glass-badge,.quote-glass,.inc{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .hero-bg i{animation:none;filter:none;inset:0}
+  .topbar{background:rgba(251,248,242,.94)}
+  .hero-panel{background:rgba(251,248,242,.9)}
+  .glass-badge,.quote-glass,.inc{background:rgba(255,255,255,.92)}
+}

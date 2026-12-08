@@ -9,6 +9,7 @@ import '@fontsource/poppins/latin-400.css';
 import '@fontsource/poppins/latin-500.css';
 import playfair500 from '@fontsource/playfair-display/files/playfair-display-latin-500-normal.woff2?url';
 import poppins400 from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
+import montserrat700 from '@fontsource/montserrat-alternates/files/montserrat-alternates-latin-700-normal.woff2?url';
 import '../styles/global.css';
 import { SITE } from '../data/site';
 
@@ -73,6 +74,7 @@ const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION;
 
     <link rel="preload" as="font" type="font/woff2" href={playfair500} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={poppins400} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={montserrat700} crossorigin />
 
     <slot name="head" />
     <script is:inline>document.documentElement.className += ' js';</script>
