@@ -32,13 +32,7 @@ const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION;
 <!doctype html>
 <html lang="pt-BR">
   <head>
-<script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GT-5TN92XSH"></script>
-<script is:inline>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-    <meta charset="utf-8" />
+<meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -79,20 +73,28 @@ const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION;
     <slot name="head" />
     <script is:inline>document.documentElement.className += ' js';</script>
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    {
-      ga && (
-        <>
-          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} />
-          <script is:inline define:vars={{ ga }}>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            window.gtag = gtag;
-            gtag('js', new Date());
-            gtag('config', ga);
-          </script>
-        </>
-      )
-    }
+    <script is:inline define:vars={{ ids: [...new Set(['GT-5TN92XSH', ga].filter(Boolean))] }}>
+      // Google tag adiado: fila de eventos criada na hora; gtag.js só carrega
+      // na 1ª interação ou, no máximo, ~4 s após o load (não pesa no carregamento).
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      ids.forEach(function (id) { gtag('config', id); });
+      (function () {
+        var loaded = false;
+        function load() {
+          if (loaded) return; loaded = true;
+          ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { window.removeEventListener(ev, load); });
+          var sc = document.createElement('script');
+          sc.async = true;
+          sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + ids[0];
+          document.head.appendChild(sc);
+        }
+        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, load, { once: true, passive: true }); });
+        window.addEventListener('load', function () { setTimeout(load, 4000); });
+      })();
+    </script>
   </head>
   <body>
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
